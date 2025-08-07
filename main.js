@@ -1,12 +1,24 @@
 // AI响应函数
 async function generateAIResponse(userMessage) {
   try {
+    // 获取历史消息并转换为API格式
+    const history = getMessages().map(msg => ({
+      role: msg.role === 'ai' ? 'assistant' : 'user', // Deepseek API使用'assistant'而不是'ai'
+      content: msg.text
+    }));
+    
+    // 添加当前用户消息
+    history.push({
+      role: 'user',
+      content: userMessage
+    });
+
+    // 确保消息不超过API限制
+    const limitedHistory = history.slice(-10); // 保留最近10条消息
+
     const response = await apiPost('/chat/completions', {
       model: 'deepseek-chat',
-      messages: [{
-        role: 'user',
-        content: userMessage
-      }],
+      messages: history,
       temperature: 0.7
     });
     return response.choices[0].message.content;

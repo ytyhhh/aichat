@@ -26,8 +26,8 @@ body {
   padding: 0;
 }
 .sidebar.collapsed {
-  width: 60px;
-  min-width: 60px;
+  width: 0px;
+  min-width: 0px;
   transition: width 0.2s;
 }
 .sidebar-header {
