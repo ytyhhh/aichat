@@ -495,13 +495,13 @@ body {
   to { opacity: 1; transform: translateY(0);}
 }
 .chat-message-user {
-  background: #e5e6eb;
+  background: #775cff;
   align-self: flex-end;
   margin-left: auto;
-  color: #222;
+  color: #ffffff;
 }
 .chat-message-ai {
-  background: #83f4a1;
+  background: #ffffff;
   border: 1px solid #f0f0f0;
   align-self: flex-start;
   margin-right: auto;

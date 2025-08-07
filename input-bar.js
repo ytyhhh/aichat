@@ -22,9 +22,14 @@ document.addEventListener('DOMContentLoaded', () => {
   sendBtn.addEventListener('click', () => {
     if (!sendBtn.disabled) {
       // 发送消息逻辑
+      const messageText = textarea.value.trim();
       if (typeof addMessage === 'function') {
-        addMessage({ role: 'user', text: textarea.value.trim() });
+        addMessage({ role: 'user', text: messageText });
       }
+      // 触发自定义事件
+      document.dispatchEvent(new CustomEvent('messageSent', {
+        detail: { text: messageText }
+      }));
       textarea.value = '';
       count.textContent = '0/200';
       sendBtn.disabled = true;

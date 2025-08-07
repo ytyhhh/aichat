@@ -1,5 +1,37 @@
+// AI响应函数
+async function generateAIResponse(userMessage) {
+  try {
+    const response = await apiPost('/chat/completions', {
+      model: 'deepseek-chat',
+      messages: [{
+        role: 'user',
+        content: userMessage
+      }],
+      temperature: 0.7
+    });
+    return response.choices[0].message.content;
+  } catch (error) {
+    console.error('API请求失败:', error);
+    return "抱歉，我暂时无法回答这个问题";
+  }
+}
+
 // 登录弹窗逻辑
 document.addEventListener('DOMContentLoaded', () => {
+  // 监听消息发送
+  document.addEventListener('messageSent', (e) => {
+    const userMessage = e.detail.text;
+    // 模拟AI思考延迟
+    setTimeout(async () => {
+      try {
+        const aiResponse = await generateAIResponse(userMessage);
+        addMessage({ role: 'ai', text: aiResponse });
+      } catch (error) {
+        addMessage({ role: 'ai', text: "抱歉，AI响应生成失败" });
+      }
+    }, 1000);
+  });
+
   const loginPopup = document.getElementById('loginPopup');
   const loginForm = document.getElementById('loginForm');
   const loginName = document.getElementById('loginName');
