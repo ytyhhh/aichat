@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Chat</title>
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">G</div>
+        <div class="title">AI Chat</div>
+        <button class="menu-btn">&#9776;</button>
+      </div>
+      <div class="sidebar-section">
+        <ul class="sidebar-list">
+          <li class="active"><span class="icon">&#128172;</span><span>AI 对话</span></li>
+          <li><span class="icon">&#128187;</span><span>AI 生成代码</span></li>
+        </ul>
+      </div>
+      <div class="sidebar-section sidebar-history">
+        <div class="sidebar-section-title">历史对话</div>
+        <ul class="sidebar-history-list">
+          <li>对话内容对话内容对话内容对话内容</li>
+          <li>对话内容对话内容对话内容对话内容</li>
+          <li>对话内容对话内容对话内容对话内容</li>
+        </ul>
+      </div>
+      <div class="sidebar-user">
+        <img class="sidebar-user-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="avatar">
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">MOMO</div>
+          <div class="sidebar-user-email">momo@MODAO.com</div>
+        </div>
+        <span class="sidebar-user-menu">&#8942;</span>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="main-header">
+        <select class="model-select">
+          <option>Deepseek</option>
+        </select>
+        <button class="new-chat-btn">+ 新建对话</button>
+      </div>
+      <div class="main-content">
+        <div class="main-welcome">
+          <div class="robot">
+            <!-- 机器人SVG图标 -->
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="32" fill="#F5F6FA"/>
+              <ellipse cx="32" cy="38" rx="18" ry="14" fill="#775cff"/>
+              <ellipse cx="24" cy="38" rx="4" ry="6" fill="#fff"/>
+              <ellipse cx="40" cy="38" rx="4" ry="6" fill="#fff"/>
+              <ellipse cx="24" cy="38" rx="2" ry="3" fill="#FFD600"/>
+              <ellipse cx="40" cy="38" rx="2" ry="3" fill="#FFD600"/>
+            </svg>
+          </div>
+          <div class="hello">你好！</div>
+          <div class="desc">今天需要我帮你做点什么吗？</div>
+        </div>
+        <div class="main-quick-actions">
+          <div class="main-quick-action">
+            <span class="icon">&#128218;</span>
+            <div class="title">请问如何成为一名优秀的产品经理？</div>
+            <div class="desc"></div>
+          </div>
+          <div class="main-quick-action">
+            <span class="icon">&#128196;</span>
+            <div class="title">用户调研师应该怎么展开会更加专业全面</div>
+            <div class="desc"></div>
+          </div>
+          <div class="main-quick-action">
+            <span class="icon">&#128200;</span>
+            <div class="title">请帮我分析这份数据，并得出用户行为分析结论</div>
+            <div class="desc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="main-input-bar">
+        <div class="main-input-box">
+          <textarea rows="1" maxlength="200" placeholder="请输入内容..."></textarea>
+        </div>
+        <div class="main-input-actions">
+          <button class="main-input-action" title="上传文档">&#128196;</button>
+          <button class="main-input-send" disabled>&#10148;</button>
+        </div>
+        <div class="main-input-count">0/200</div>
+      </div>
+    </main>
+  </div>
+  <!-- 登录弹窗 -->
+  <div class="login-popup" id="loginPopup">
+    <div class="login-popup-backdrop"></div>
+    <div class="login-popup-content">
+      <div class="login-popup-title">登录</div>
+      <form id="loginForm" autocomplete="off">
+        <input class="login-popup-input" id="loginName" name="name" type="text" placeholder="请输入姓名" required />
+        <input class="login-popup-input" id="loginEmail" name="email" type="email" placeholder="请输入邮箱" required />
+        <button class="login-popup-submit" type="submit">登录</button>
+      </form>
+    </div>
+  </div>
+  <!-- 欢迎弹窗 -->
+  <div class="modal-welcome" id="modalWelcome" hidden>
+    <div class="modal-welcome-backdrop"></div>
+    <div class="modal-welcome-content">
+      <div class="modal-welcome-title">欢迎来到 AI Chat</div>
+      <div class="modal-welcome-desc" id="welcomeDesc">很高兴见到你，${name}！</div>
+      <button class="modal-welcome-close" id="modalWelcomeClose">进入</button>
+    </div>
+  </div>
+
+  
+  <script src="input-bar.js"></script>
+  <script src="sidebar-menu.js"></script>
+  <script src="history-list.js"></script>
+  <script src="quick-actions.js"></script>
+  <script src="sidebar-toggle.js"></script>
+  <script src="message.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
