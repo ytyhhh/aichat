@@ -39,7 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // 如果是第一次输入，添加到历史记录
       if (isFirstInput) {
         isFirstInput = false;
-        addHistoryItem('user', messageText);
+        if (typeof addHistoryItem === 'function') {
+          addHistoryItem('user', messageText);
+        }
       }
     }
   });

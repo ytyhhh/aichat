@@ -76,6 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const welcomeDesc = document.getElementById('welcomeDesc');
   const sidebarUserName = document.querySelector('.sidebar-user-name');
   const sidebarUserEmail = document.querySelector('.sidebar-user-email');
+  const newChatBtn = document.getElementById('newchat');
+  const sidebarUserMenu = document.getElementById('usermenu');
 
   // 显示登录弹窗
   if (loginPopup) loginPopup.hidden = false;
@@ -105,4 +107,29 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.hidden = true;
     });
   }
+
+    // 新建对话按钮
+    if (newChatBtn) {
+        newChatBtn.addEventListener('click', () => {
+            document.dispatchEvent(new CustomEvent('newChatStarted'));
+            // 清空消息容器
+            clearMessages();
+            // 重置第一次输入标志
+            isFirstInput = true;
+            // 重置输入框
+        const textarea = document.querySelector('.main-input-box textarea');
+        if (textarea) {
+            textarea.value = '';
+            const count = document.querySelector('.main-input-count');
+            if (count) count.textContent = '0/200';
+            const sendBtn = document.querySelector('.main-input-send');
+            if (sendBtn) sendBtn.disabled = true;
+        }
+        });
+    }
+
+    // // 用户菜单按钮
+    // if (sidebarUserMenu) {
+    //     sidebarUserMenu.addEventListener('click', () => {
+
 });

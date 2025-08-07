@@ -147,10 +147,12 @@ body {
   color: #a1a7b3;
 }
 .sidebar-user-menu {
-  margin-left: 8px;
-  color: #a1a7b3;
-  font-size: 18px;
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 22px;
   cursor: pointer;
+  color: #a1a7b3;
 }
 /* 主内容区 */
 .main {
