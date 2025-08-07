@@ -46,8 +46,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // 移除思考状态
         const thinkingElement = document.getElementById(thinkingId);
         if (thinkingElement) thinkingElement.remove();
-        // 显示实际响应
-        addMessage({ role: 'ai', text: marked.parse(aiResponse) });
+        // 处理空行并显示实际响应
+        const processedResponse = aiResponse
+          .split('\n')
+          .filter(line => line.trim() !== '')
+          .join('\n');
+        // 转换Markdown并去除多余空行
+        const htmlResponse = marked.parse(processedResponse)
+          .replace(/(<p><\/p>)+/g, '')  // 去除空段落
+          .replace(/(<br>\s*){2,}/g, '<br>')  // 合并多个换行
+          .trim();
+        addMessage({ role: 'ai', text: htmlResponse });
       } catch (error) {
         // 移除思考状态
         const thinkingElement = document.getElementById(thinkingId);
