@@ -3,6 +3,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const textarea = document.querySelector('.main-input-box textarea');
   const count = document.querySelector('.main-input-count');
   const sendBtn = document.querySelector('.main-input-send');
+
+  let isFirstInput = true;
+
   textarea.addEventListener('input', () => {
     count.textContent = textarea.value.length + '/200';
     sendBtn.disabled = textarea.value.trim().length === 0;
@@ -33,6 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
       textarea.value = '';
       count.textContent = '0/200';
       sendBtn.disabled = true;
+      // 如果是第一次输入，添加到历史记录
+      if (isFirstInput) {
+        isFirstInput = false;
+        addHistoryItem('user', messageText);
+      }
     }
   });
 });

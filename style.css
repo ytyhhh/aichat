@@ -549,3 +549,37 @@ body {
   .sidebar-list li span { display: none; }
   .sidebar-user-info { display: none; }
 }
+
+/* History Item Styles */
+.history-item {
+  padding: 12px;
+  margin: 8px 12px;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+
+.history-item-user {
+  background: #e3f2fd;
+  margin-left: 24px;
+}
+
+.history-item-assistant {
+  background: #f5f5f5;
+  margin-right: 24px;
+}
+
+.history-item-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.history-item-time {
+  font-size: 12px;
+  color: #666;
+}
+
+.history-item-content {
+  font-size: 14px;
+  line-height: 1.5;
+}
