@@ -39,8 +39,8 @@ function addMessage({ role, text, id, isThinking }) {
 function clearMessages() {
   const container = document.querySelector(MESSAGE_CONTAINER_SELECTOR);
   if (container) {
-    // 只移除消息，不移除欢迎区和快捷入口
-    const msgs = container.querySelectorAll('.chat-message');
+    // 移除消息和追问建议
+    const msgs = container.querySelectorAll('.chat-message, .chat-suggestions');
     msgs.forEach(msg => msg.remove());
   }
 }

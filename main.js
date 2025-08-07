@@ -87,6 +87,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebarUserEmail = document.querySelector('.sidebar-user-email');
   const newChatBtn = document.getElementById('newchat');
   const sidebarUserMenu = document.getElementById('usermenu');
+  const welcomeDescEl = document.querySelector('.main-welcome .desc');
+
+  // 设置随机欢迎问题
+  if (welcomeDescEl) {
+    welcomeDescEl.textContent = getRandomQuestion();
+  }
 
   // 显示登录弹窗
   if (loginPopup) loginPopup.hidden = false;
