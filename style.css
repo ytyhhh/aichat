@@ -211,7 +211,7 @@ body {
   padding-bottom: 120px;
   overflow-y: auto;
   width: 100%;
-  max-width: 800px;
+  max-width: 1150px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -311,7 +311,7 @@ body {
   padding: 12px 16px;
   border: 1px solid #e5e6eb;
   margin-right: 16px;
-  min-height: 48px;
+  min-height: 24px;
   max-height: 120px;
   overflow-y: auto;
 }

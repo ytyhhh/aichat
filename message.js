@@ -32,11 +32,9 @@ function getMessages() {
   }));
 }
 
-// 工具函数：防止XSS
+// 工具函数：仅做基本安全处理
 function escapeHtml(str) {
-  return String(str).replace(/[<>&"']/g, c => ({
-    '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+  return String(str).replace(/</g, '<');
 }
 
 // 挂载到全局

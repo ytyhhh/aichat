@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
       id: thinkingId,
       isThinking: true
     });
-        
+
     setTimeout(async () => {
       try {
         const aiResponse = await generateAIResponse(userMessage);
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const thinkingElement = document.getElementById(thinkingId);
         if (thinkingElement) thinkingElement.remove();
         // 显示实际响应
-        addMessage({ role: 'ai', text: aiResponse });
+        addMessage({ role: 'ai', text: marked.parse(aiResponse) });
       } catch (error) {
         // 移除思考状态
         const thinkingElement = document.getElementById(thinkingId);
