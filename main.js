@@ -22,11 +22,27 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('messageSent', (e) => {
     const userMessage = e.detail.text;
     // 模拟AI思考延迟
+    // 显示思考状态
+    const thinkingId = 'thinking-' + Date.now();
+    addMessage({ 
+      role: 'ai', 
+      text: 'AI正在思考...',
+      id: thinkingId,
+      isThinking: true
+    });
+        
     setTimeout(async () => {
       try {
         const aiResponse = await generateAIResponse(userMessage);
+        // 移除思考状态
+        const thinkingElement = document.getElementById(thinkingId);
+        if (thinkingElement) thinkingElement.remove();
+        // 显示实际响应
         addMessage({ role: 'ai', text: aiResponse });
       } catch (error) {
+        // 移除思考状态
+        const thinkingElement = document.getElementById(thinkingId);
+        if (thinkingElement) thinkingElement.remove();
         addMessage({ role: 'ai', text: "抱歉，AI响应生成失败" });
       }
     }, 1000);

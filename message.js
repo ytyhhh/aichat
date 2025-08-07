@@ -1,10 +1,11 @@
 const MESSAGE_CONTAINER_SELECTOR = '.main-content';
 
-function addMessage({ role, text }) {
+function addMessage({ role, text, id, isThinking }) {
   const container = document.querySelector(MESSAGE_CONTAINER_SELECTOR);
   if (!container) return;
   const msgDiv = document.createElement('div');
-  msgDiv.className = `chat-message chat-message-${role}`;
+  msgDiv.className = `chat-message chat-message-${role} ${isThinking ? 'chat-message-thinking' : ''}`;
+  if (id) msgDiv.id = id;
   msgDiv.innerHTML = `
     <div class="chat-message-role">${role === 'user' ? '你' : 'AI'}</div>
     <div class="chat-message-text">${escapeHtml(text)}</div>
