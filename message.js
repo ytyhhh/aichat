@@ -11,6 +11,28 @@ function addMessage({ role, text, id, isThinking }) {
     <div class="chat-message-text">${escapeHtml(text)}</div>
   `;
   container.appendChild(msgDiv);
+  
+  // 如果是AI回复且不是思考状态，添加追问建议
+  if (role === 'ai' && !isThinking) {
+    const suggestionsDiv = document.createElement('div');
+    suggestionsDiv.className = 'chat-suggestions';
+    suggestionsDiv.innerHTML = `
+      <div class="main-quick-actions">
+          <div class="main-quick-action">
+            <span class="icon">&#128218;</span>
+            <div class="title">关于这个问题，我还想了解更多细节</div>
+            <div class="desc"></div>
+          </div>
+          <div class="main-quick-action">
+            <span class="icon">&#128196;</span>
+            <div class="title">能否简单地解释一下？</div>
+            <div class="desc"></div>
+          </div>
+        </div>
+    `;
+    container.appendChild(suggestionsDiv);
+  }
+  
   container.scrollTop = container.scrollHeight;
 }
 

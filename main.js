@@ -16,6 +16,15 @@ async function generateAIResponse(userMessage) {
   }
 }
 
+// 处理追问建议点击
+function handleSuggestionClick(text) {
+  const textarea = document.querySelector('.main-input-box textarea');
+  if (textarea) {
+    textarea.value = text;
+    textarea.focus();
+  }
+}
+
 // 登录弹窗逻辑
 document.addEventListener('DOMContentLoaded', () => {
   // 监听消息发送
@@ -46,6 +55,16 @@ document.addEventListener('DOMContentLoaded', () => {
         addMessage({ role: 'ai', text: "抱歉，AI响应生成失败" });
       }
     }, 1000);
+  });
+
+  // 监听追问建议点击
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.main-quick-action')) {
+      const title = e.target.closest('.main-quick-action').querySelector('.title');
+      if (title) {
+        handleSuggestionClick(title.textContent);
+      }
+    }
   });
 
   const loginPopup = document.getElementById('loginPopup');
