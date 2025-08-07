@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const newChatBtn = document.getElementById('newchat');
   const sidebarUserMenu = document.getElementById('usermenu');
   const welcomeDescEl = document.querySelector('.main-welcome .desc');
+  const quickActions = document.querySelectorAll('.main-quick-action .title');
 
   // 设置随机欢迎问题
   if (welcomeDescEl) {
@@ -135,28 +136,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-    // 新建对话按钮
-    if (newChatBtn) {
-        newChatBtn.addEventListener('click', () => {
-            document.dispatchEvent(new CustomEvent('newChatStarted'));
-            // 清空消息容器
-            clearMessages();
-            // 重置第一次输入标志
-            isFirstInput = true;
-            // 重置输入框
-        const textarea = document.querySelector('.main-input-box textarea');
-        if (textarea) {
-            textarea.value = '';
-            const count = document.querySelector('.main-input-count');
-            if (count) count.textContent = '0/200';
-            const sendBtn = document.querySelector('.main-input-send');
-            if (sendBtn) sendBtn.disabled = true;
-        }
-        });
-    }
+  // 新建对话按钮
+  if (newChatBtn) {
+    newChatBtn.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('newChatStarted'));
+      // 清空消息容器
+      clearMessages();
+      // 重置第一次输入标志
+      isFirstInput = true;
+      // 重置输入框
+      const textarea = document.querySelector('.main-input-box textarea');
+      if (textarea) {
+        textarea.value = '';
+        const count = document.querySelector('.main-input-count');
+        if (count) count.textContent = '0/200';
+        const sendBtn = document.querySelector('.main-input-send');
+        if (sendBtn) sendBtn.disabled = true;
+      }
+      // 刷新欢迎问题和快速操作问题
+      if (welcomeDescEl) {
+        welcomeDescEl.textContent = getRandomQuestion();
+      }
+      // 刷新快速操作问题
+      document.querySelectorAll('.main-quick-action .title').forEach(el => {
+        el.textContent = getRandomQuestion();
+      });
+    });
+  }
 
-    // // 用户菜单按钮
-    // if (sidebarUserMenu) {
-    //     sidebarUserMenu.addEventListener('click', () => {
-
+  // 用户菜单按钮
+  // if (sidebarUserMenu) {
+  //     sidebarUserMenu.addEventListener('click', () => {
 });
